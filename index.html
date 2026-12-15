@@ -148,14 +148,8 @@ empty:['Hozircha e’lon yo‘q. Birinchisini siz joylang.','Hələ elan yoxdur.
 by:['E’lon egasi','Elan sahibi','İlan sahibi','Автор','Posted by']
 });
 const C=window.QQ||{};
-const C = window.QQ || {};
-const sbHeaders = C.key ? { apikey: C.key, Authorization: `Bearer ${C.key}` } : {};
-const sb = (C.url && C.key && window.supabase)
-  ? supabase.createClient(C.url, C.key, {
-      global: { headers: sbHeaders },
-      auth: { headers: sbHeaders }
-    })
-  : null;
+const sbHeaders=C.key?{apikey:C.key,Authorization:`Bearer ${C.key}`}:{};
+const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key,{global:{headers:sbHeaders},auth:{headers:sbHeaders}}):null;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
 let L=load('lang',0),user=null,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
@@ -279,7 +273,7 @@ document.addEventListener('submit',async e=>{
 (async()=>{
  render();
  if(!sb)return;
- try{const r=await sb.auth.getSession();user=r.data.session?.user||null;sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null})}catch{}
+ try{const r=await sb.auth.getSession();user=r.data.session?.user||null;sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;render()})}catch{}
  render();fetchRows();
 })();
 </script></body></html>

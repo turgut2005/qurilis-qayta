@@ -3,12 +3,11 @@
 <title>Quriliş Qayta</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
 <style>
-/* phone column: top bar, one scrolling view, fixed bottom tabs */
 :root{--bg:#eef0ee;--card:#fff;--fg:#14282c;--mute:#5b6c6f;--line:#d5dbd9;--brand:#0f4c55;--on-brand:#fff;--hi:#f5b50a;--on-hi:#1d1a0c;--free:#1c7a46;--bad:#b3362b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1719;--card:#172326;--fg:#e8efee;--mute:#9db0b2;--line:#2b3b3f;--brand:#8ed0d6;--on-brand:#082a2f;--hi:#f5b50a;--on-hi:#1d1a0c;--free:#6fd19a;--bad:#ff8f83;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0e1719;--card:#172326;--fg:#e8efee;--mute:#9db0b2;--line:#2b3b3f;--brand:#8ed0d6;--on-brand:#082a2f;--hi:#f5b50a;--on-hi:#1d1a0c;--free:#6fd19a;--bad:#ff8f83;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,sans-serif;margin:0}
 .app{max-width:480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:96px}
 h1,h2,h3,.brand{font-family:Montserrat,Inter,sans-serif;margin:0;text-wrap:balance}
 h2{font-size:21px}h3{font-size:16px;margin:20px 0 10px}
@@ -48,14 +47,13 @@ nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(
 nav button{background:none;border:0;padding:8px 2px 10px;font-size:11.5px;color:var(--mute);cursor:pointer;display:grid;justify-items:center;gap:2px}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current="page"]{color:var(--brand);font-weight:600}
-</style>
-<style>body{margin:0}[hidden]{display:none!important}button:disabled{opacity:.6}</style></head><body>
+[hidden]{display:none!important}button:disabled{opacity:.6}
+</style></head><body>
 <div class="app">
 <header><span class="brand" id="brand"></span><select id="lang" aria-label="Language"><option value="0">O‘zbek</option><option value="1">Azərbaycan</option><option value="2">Türkçe</option><option value="3">Русский</option><option value="4">English</option></select></header>
 <main id="view"></main>
 </div>
 <nav><div id="tabs"></div></nav>
-<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
 const T={
@@ -99,11 +97,9 @@ phone:['Telefon raqami','Telefon nömrəsi','Telefon numarası','Номер те
 tg:['Telegram (ixtiyoriy)','Telegram (istəyə görə)','Telegram (isteğe bağlı)','Telegram (необязательно)','Telegram (optional)'],
 publish:['E’lonni joylash','Elanı yerləşdir','İlanı yayınla','Опубликовать','Publish listing'],
 req:['Nom, miqdor va fotosurat kiriting.','Ad, miqdar və foto əlavə edin.','Ad, miktar ve fotoğraf ekleyin.','Укажите название, количество и фото.','Add a name, quantity and photo.'],
-full:['Saqlash uchun joy yetmadi. Eski e’lonni o‘chiring.','Yaddaşda yer çatmır. Köhnə elanı silin.','Depolama dolu. Eski bir ilanı silin.','Нет места. Удалите старое объявление.','Storage is full. Delete an old listing.'],
 badImg:['Bu rasm ochilmadi.','Bu şəkil açılmadı.','Bu görsel açılamadı.','Не удалось открыть изображение.','That image could not be opened.'],
 reg:['Ro‘yxatdan o‘tish','Qeydiyyat','Kayıt ol','Регистрация','Sign up'],
 you:['Ismingiz','Adınız','Adınız','Ваше имя','Your name'],
-save:['Saqlash','Yadda saxla','Kaydet','Сохранить','Save'],
 regFirst:['E’lon joylash uchun avval ro‘yxatdan o‘ting.','Elan yerləşdirmək üçün əvvəlcə qeydiyyatdan keçin.','İlan vermek için önce kayıt olun.','Чтобы разместить объявление, сначала зарегистрируйтесь.','Sign up first to post a listing.'],
 regErr:['Ism va telefon raqamini kiriting.','Ad və telefon nömrəsini yazın.','Ad ve telefon numarası girin.','Введите имя и номер телефона.','Enter your name and phone number.'],
 mine:['Mening e’lonlarim','Mənim elanlarım','İlanlarım','Мои объявления','My listings'],
@@ -117,9 +113,18 @@ del:['O‘chirish','Sil','Sil','Удалить','Delete'],
 sure:['Rostdan o‘chirilsinmi? Yana bosing','Silinsin? Bir də basın','Silinsin mi? Tekrar basın','Удалить? Нажмите ещё раз','Delete? Tap again'],
 report:['Shikoyat qilish','Şikayət et','Şikayet et','Пожаловаться','Report listing'],
 reported:['Shikoyat yuborildi','Şikayət göndərildi','Şikayet gönderildi','Жалоба отправлена','Report sent'],
-demo:['Namuna e’lon: aloqa raqami haqiqiy emas.','Nümunə elan: əlaqə nömrəsi real deyil.','Örnek ilan: telefon gerçek değil.','Пример объявления: номер ненастоящий.','Example listing: the number is not real.'],
-proto:['Sinov versiyasi. E’lonlaringiz faqat shu qurilmada saqlanadi.','Sınaq versiyası. Elanlarınız yalnız bu cihazda saxlanır.','Deneme sürümü. İlanlarınız yalnız bu cihazda saklanır.','Прототип. Ваши объявления хранятся только на этом устройстве.','Prototype. Your listings are saved only on this device.'],
-example:['namuna','nümunə','örnek','пример','example']
+email:['E-pochta','E-poçt','E-posta','Эл. почта','Email'],
+pass:['Parol (kamida 6 belgi)','Parol (ən azı 6 simvol)','Parola (en az 6 karakter)','Пароль (минимум 6 символов)','Password (min. 6 characters)'],
+login:['Kirish','Daxil ol','Giriş yap','Войти','Log in'],
+logout:['Chiqish','Çıxış','Çıkış yap','Выйти','Log out'],
+toLogin:['Akkauntim bor. Kirish','Hesabım var. Daxil ol','Hesabım var. Giriş yap','У меня есть аккаунт. Войти','I have an account. Log in'],
+toReg:['Yangi akkaunt yaratish','Yeni hesab yarat','Yeni hesap oluştur','Создать аккаунт','Create an account'],
+loading:['Yuklanmoqda…','Yüklənir…','Yükleniyor…','Загрузка…','Loading…'],
+netErr:['Internetga ulanib bo‘lmadi. Qayta urinib ko‘ring.','İnternetə qoşulmaq alınmadı. Yenidən cəhd edin.','İnternete bağlanılamadı. Tekrar deneyin.','Нет связи с интернетом. Попробуйте ещё раз.','Could not reach the internet. Try again.'],
+authErr:['E-pochta yoki parol noto‘g‘ri.','E-poçt və ya parol səhvdir.','E-posta veya parola hatalı.','Неверная почта или пароль.','Wrong email or password.'],
+confirm:['E-pochtangizga tasdiqlash xati yuborildi. Havolani bosib, keyin kiring.','E-poçtunuza təsdiq məktubu göndərildi. Linkə basın, sonra daxil olun.','E-postanıza onay bağlantısı gönderildi. Bağlantıya tıklayıp giriş yapın.','На почту отправлено письмо. Перейдите по ссылке и войдите.','A confirmation email was sent. Open the link, then log in.'],
+empty:['Hozircha e’lon yo‘q. Birinchisini siz joylang.','Hələ elan yoxdur. İlkini siz yerləşdirin.','Henüz ilan yok. İlkini siz ekleyin.','Объявлений пока нет. Разместите первое.','No listings yet. Be the first to post one.'],
+by:['E’lon egasi','Elan sahibi','İlan sahibi','Автор','Posted by']
 };
 const CATS=['tile','brick','wood','cement','paint','pipe','door','other'];
 const ART={
@@ -133,26 +138,11 @@ door:'<path fill="#b98648" d="M15 3h30v50H15z"/><path fill="none" stroke="#7a532
 other:'<path fill="#8b979a" d="M8 20l22-12 22 12v24L30 54 8 44z"/><path fill="none" stroke="#fff" stroke-width="2" d="M8 20l22 11 22-11M30 31v23"/>'};
 const svg=(c,cls)=>`<svg ${cls?`class="${cls}"`:''} viewBox="0 0 60 56" aria-hidden="true">${ART[c]}</svg>`;
 const CITIES=['Farg‘ona','Marg‘ilon','Qo‘qon','Quvasoy','Rishton','Namangan','Andijon'];
-Object.assign(T,{
-email:['E-pochta','E-poçt','E-posta','Эл. почта','Email'],
-pass:['Parol (kamida 6 belgi)','Parol (ən azı 6 simvol)','Parola (en az 6 karakter)','Пароль (минимум 6 символов)','Password (min. 6 characters)'],
-login:['Kirish','Daxil ol','Giriş yap','Войти','Log in'],
-logout:['Chiqish','Çıxış','Çıkış yap','Выйти','Log out'],
-toLogin:['Akkauntim bor. Kirish','Hesabım var. Daxil ol','Hesabım var. Giriş yap','У меня есть аккаунт. Войти','I have an account. Log in'],
-toReg:['Yangi akkaunt yaratish','Yeni hesab yarat','Yeni hesap oluştur','Создать аккаунт','Create an account'],
-loading:['Yuklanmoqda…','Yüklənir…','Yükleniyor…','Загрузка…','Loading…'],
-netErr:['Internetga ulanib bo‘lmadi. Qayta urinib ko‘ring.','İnternetə qoşulmaq alınmadı. Yenidən cəhd edin.','İnternete bağlanılamadı. Tekrar deneyin.','Нет связи с интернетом. Попробуйте ещё раз.','Could not reach the internet. Try again.'],
-authErr:['E-pochta yoki parol noto‘g‘ri.','E-poçt və ya parol səhvdir.','E-posta veya parola hatalı.','Неверная почта или пароль.','Wrong email or password.'],
-confirm:['E-pochtangizga tasdiqlash xati yuborildi. Havolani bosib, keyin kiring.','E-poçtunuza təsdiq məktubu göndərildi. Linkə basın, sonra daxil olun.','E-postanıza onay bağlantısı gönderildi. Bağlantıya tıklayıp giriş yapın.','На почту отправлено письмо. Перейдите по ссылке и войдите.','A confirmation email was sent. Open the link, then log in.'],
-empty:['Hozircha e’lon yo‘q. Birinchisini siz joylang.','Hələ elan yoxdur. İlkini siz yerləşdirin.','Henüz ilan yok. İlkini siz ekleyin.','Объявлений пока нет. Разместите первое.','No listings yet. Be the first to post one.'],
-by:['E’lon egasi','Elan sahibi','İlan sahibi','Автор','Posted by']
-});
 const C=window.QQ||{};
-const sbHeaders=C.key?{apikey:C.key,Authorization:`Bearer ${C.key}`}:{};
-const sb=(C.url&&C.key&&window.supabase)?supabase.createClient(C.url,C.key,{global:{headers:sbHeaders},auth:{headers:sbHeaders}}):null;
+const hasCfg=Boolean(C.url&&C.key);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qq_'+k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem('qq_'+k,JSON.stringify(v))}catch{}};
-let L=load('lang',0),user=null,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
+let L=load('lang',0),session=load('session',null),user=session?.user||null,rows=[],state='load',page='home',prev='home',cur=null,draftBlob=null,draftUrl='',authMode='login',posting=false,f={q:'',cat:'',city:'',max:'',free:false};
 const t=k=>T[k][L];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -162,6 +152,18 @@ const card=i=>`<button class="item" data-open="${esc(i.id)}">${pic(i)}<div><b>${
 const listHtml=(arr,emptyKey)=>state==='load'?`<p class="note">${t('loading')}</p>`:state==='err'?`<p class="note">${t('netErr')}</p><button class="btn ghost" data-act="retry">↻</button>`:arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<p class="note">${t(emptyKey)}</p>`;
 const opts=(list,sel,label)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(label?t(v):v)}</option>`).join('');
 const results=()=>{const r=rows.filter(i=>(!f.cat||i.cat===f.cat)&&(!f.city||i.city===f.city)&&(!f.free||!(i.price>0))&&(!f.max||i.price<=+f.max)&&(!f.q||i.name.toLocaleLowerCase().includes(f.q.toLocaleLowerCase())));return listHtml(r,rows.length?'none':'empty')};
+function hdrs(extra={},token){
+ const h={apikey:C.key,Authorization:`Bearer ${token||session?.access_token||C.key}`};
+ return Object.assign(h,extra);
+}
+async function api(path,{method='GET',body,headers={},token}={}){
+ const res=await fetch(`${C.url}${path}`,{method,headers:hdrs(headers,token),body});
+ const text=await res.text();
+ let data=null;
+ try{data=text?JSON.parse(text):null}catch{data=text}
+ if(!res.ok){const msg=(data&&(data.msg||data.message||data.error_description))||`HTTP ${res.status}`;throw new Error(msg)}
+ return data;
+}
 const authView=()=>{const reg=authMode==='reg';return `<form id="auth" class="stack" novalidate><h2>${t(reg?'reg':'login')}</h2>
 ${reg?`<label>${t('you')}<input id="aname" maxlength="60" autocomplete="name"></label><label>${t('phone')}<input id="aphone" type="tel" maxlength="25" placeholder="+998 __ ___ __ __"></label><label>${t('tg')}<input id="atg" maxlength="40" placeholder="@username"></label>`:''}
 <label>${t('email')}<input id="aemail" type="email" autocomplete="email" inputmode="email"></label>
@@ -197,13 +199,14 @@ function render(){
  document.documentElement.lang=['uz','az','tr','ru','en'][L];
  $('brand').textContent=L===0?'QURILISH QAYTA':'QURİLİŞ QAYTA';
  $('lang').value=L;
- $('view').innerHTML=sb?V[page]():'<p class="note">Sayt hələ Supabase-ə qoşulmayıb: config.js faylında url və key boşdur.</p>';
+ $('view').innerHTML=hasCfg?V[page]():'<p class="note">config.js faylında url və key boşdur.</p>';
  $('tabs').innerHTML=Object.keys(ICON).map(k=>`<button data-go="${k}" ${page===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${t(k)}</button>`).join('');
 }
 const go=p=>{page=p;render();scrollTo(0,0)};
 async function fetchRows(){
  state='load';
- try{const r=await sb.from('listings').select('*').order('created_at',{ascending:false}).limit(300);if(r.error)throw r.error;rows=r.data;state='ok'}catch{state='err'}
+ try{rows=await api('/rest/v1/listings?select=*&order=created_at.desc&limit=300');state='ok'}
+ catch{state='err'}
  if(['home','search','me'].includes(page))render();
 }
 document.addEventListener('click',async e=>{
@@ -213,14 +216,16 @@ document.addEventListener('click',async e=>{
  else if(b.dataset.open){prev=page;cur=b.dataset.open;go('detail')}
  else if(b.dataset.act==='retry'){state='load';render();fetchRows()}
  else if(b.dataset.act==='mode'){authMode=authMode==='reg'?'login':'reg';render()}
- else if(b.dataset.act==='logout'){try{await sb.auth.signOut()}catch{}user=null;render()}
+ else if(b.dataset.act==='logout'){try{await api('/auth/v1/logout',{method:'POST'})}catch{}session=null;user=null;store('session',null);render()}
  else if(b.id==='copy'){const n=b.dataset.num;getSelection().selectAllChildren(document.querySelector('.phone'));let ok=false;try{ok=document.execCommand('copy')}catch{}
   if(ok)b.textContent=t('copied');else if(navigator.clipboard)navigator.clipboard.writeText(n).then(()=>b.textContent=t('copied'),()=>{})}
- else if(b.id==='report'){b.disabled=true;try{const r=await sb.from('reports').insert({listing_id:cur});b.textContent=t(r.error?'netErr':'reported')}catch{b.textContent=t('netErr')}}
+ else if(b.id==='report'){b.disabled=true;try{await api('/rest/v1/reports',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({listing_id:cur})});b.textContent=t('reported')}catch{b.textContent=t('netErr')}}
  else if(b.id==='del'){
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}
   b.disabled=true;const i=rows.find(x=>x.id===cur);
-  try{const r=await sb.from('listings').delete().eq('id',cur);if(r.error)throw r.error;try{await sb.storage.from('photos').remove([i.img_path])}catch{}rows=rows.filter(x=>x.id!==cur);go('me')}catch{b.disabled=false;b.textContent=t('netErr')}
+  try{await api(`/rest/v1/listings?id=eq.${encodeURIComponent(cur)}`,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+   if(i?.img_path){try{await api(`/storage/v1/object/photos/${encodeURIComponent(i.img_path)}`,{method:'DELETE'})}catch{}}
+   rows=rows.filter(x=>x.id!==cur);go('me')}catch{b.disabled=false;b.textContent=t('netErr')}
  }
 });
 document.addEventListener('input',e=>{
@@ -242,7 +247,7 @@ document.addEventListener('change',e=>{
  }
 });
 document.addEventListener('submit',async e=>{
- e.preventDefault();if(!sb)return;
+ e.preventDefault();if(!hasCfg)return;
  const v=id=>$(id).value.trim(),show=k=>{$('err').textContent=T[k]?t(k):k};
  if(e.target.id==='auth'){
   const email=v('aemail'),pass=$('apass').value,reg=authMode==='reg';
@@ -250,30 +255,33 @@ document.addEventListener('submit',async e=>{
   if(reg&&(!v('aname')||v('aphone').replace(/\D/g,'').length<7)){show('regErr');return}
   const btn=$('asubmit');btn.disabled=true;
   try{
-   const r=reg?await sb.auth.signUp({email,password:pass,options:{data:{name:v('aname'),phone:v('aphone'),tg:v('atg')}}}):await sb.auth.signInWithPassword({email,password:pass});
-   if(r.error){show(reg?r.error.message:'authErr');btn.disabled=false;return}
-   if(!r.data.session){show('confirm');btn.disabled=false;return}
-   user=r.data.session.user;render();
-  }catch{show('netErr');btn.disabled=false}
+   const data=reg
+    ?await api('/auth/v1/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass,data:{name:v('aname'),phone:v('aphone'),tg:v('atg')}})});
+    :await api('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+   if(reg&&!data?.access_token){show('confirm');btn.disabled=false;return}
+   session=data;user=data.user||null;store('session',session);render();
+  }catch(err){show(reg?(err.message||'authErr'):'authErr');btn.disabled=false}
  }else if(e.target.id==='post'){
-  if(posting)return;
+  if(posting||!user)return;
   if(!v('pname')||!(+v('pqty')>0)||!draftBlob){show('req');return}
   posting=true;const btn=e.target.querySelector('.btn');btn.disabled=true;
   const meta=user.user_metadata||{},path=`${user.id}/${Date.now()}.jpg`;
   try{
-   const up=await sb.storage.from('photos').upload(path,draftBlob,{contentType:'image/jpeg'});if(up.error)throw up.error;
-   const url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
-   const ins=await sb.from('listings').insert({cat:v('pcat'),name:v('pname'),qty:+v('pqty'),unit:v('punit'),cond:v('pcond'),city:v('pcity'),price:Math.max(0,Math.round(+v('pprice')||0)),img_url:url,img_path:path,person:meta.name||'',phone:meta.phone||'',tg:meta.tg||''}).select().single();
-   if(ins.error){try{await sb.storage.from('photos').remove([path])}catch{}throw ins.error}
-   rows=[ins.data,...rows];draftBlob=null;draftUrl='';prev='me';cur=ins.data.id;go('detail');
+   await api(`/storage/v1/object/photos/${path}`,{method:'POST',headers:{'Content-Type':'image/jpeg','x-upsert':'true'},body:draftBlob});
+   const img_url=`${C.url}/storage/v1/object/public/photos/${path}`;
+   const created=await api('/rest/v1/listings?select=*',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({cat:v('pcat'),name:v('pname'),qty:+v('pqty'),unit:v('punit'),cond:v('pcond'),city:v('pcity'),price:Math.max(0,Math.round(+v('pprice')||0)),img_url,img_path:path,person:meta.name||'',phone:meta.phone||'',tg:meta.tg||''})});
+   const item=Array.isArray(created)?created[0]:created;
+   rows=[item,...rows];draftBlob=null;draftUrl='';prev='me';cur=item.id;go('detail');
   }catch{if($('err'))show('netErr');if(btn)btn.disabled=false}
   posting=false;
  }
 });
 (async()=>{
  render();
- if(!sb)return;
- try{const r=await sb.auth.getSession();user=r.data.session?.user||null;sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;render()})}catch{}
- render();fetchRows();
+ if(!hasCfg)return;
+ if(session?.refresh_token){
+  try{const ref=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});session=ref;user=ref.user||null;store('session',session)}catch{}
+ }
+ fetchRows();
 })();
 </script></body></html>
